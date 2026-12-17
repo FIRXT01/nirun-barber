@@ -766,6 +766,18 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
         }
 
+        function normalizeDateTime(val) {
+            if (!val) return '';
+            const s = String(val).trim();
+            if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return s.slice(0, 16);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return `${s}T00:00`;
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}T${String(parsed.getHours()).padStart(2, '0')}:${String(parsed.getMinutes()).padStart(2, '0')}`;
+            }
+            return s;
+        }
+
         function formatThaiDate(isoDate) {
             if (!isoDate) return '-';
             const [y, m, d] = isoDate.split('-').map(Number);
@@ -868,7 +880,7 @@
                 if (json && json.ok && Array.isArray(json.records)) {
                     records = json.records.map(r => ({
                         id: String(r.id),
-                        datetime: r.datetime || '',
+                        datetime: normalizeDateTime(r.datetime),
                         table: r.table || 'โต๊ะ 1',
                         service: r.service || '',
                         payment: r.payment || 'เงินสด',
