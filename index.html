@@ -724,6 +724,7 @@
         const PIN_KEY = 'nirun_barber_owner_pin_v1';
         const SITE_PIN_KEY = 'nirun_barber_site_pin_v1';
         const SHEETS_URL_KEY = 'nirun_barber_sheets_url_v1';
+        const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzhMSpsCbBx_BKBthKIxfBg2OYs2oahqxz_3FzizdSTtx6weUWy5UQQfw3vxGoVsylU0A/exec';
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         let db = null;
@@ -809,7 +810,7 @@
         }
 
         function getSheetsWebhookUrl() {
-            return (cloudSettings.sheetsUrl || localStorage.getItem(SHEETS_URL_KEY) || '').trim();
+            return (cloudSettings.sheetsUrl || localStorage.getItem(SHEETS_URL_KEY) || DEFAULT_SHEETS_URL || '').trim();
         }
 
         function openSheetsSettingsModal() {
